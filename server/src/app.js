@@ -47,16 +47,20 @@ app.use((error, req, res, next) => {
     res.status(500).json({ error: "Error interno del servidor." });
 });
 
-const PUERTO = Number(process.env.PORT || 3000);
+if (require.main === module) {
+    const PUERTO = Number(process.env.PORT || 3000);
 
-esperarBaseDeDatos()
-    .then(() => {
-        if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
-            console.warn("[seguridad] JWT_SECRET no está definido: define uno propio en producción.");
-        }
-        app.listen(PUERTO, () => console.log(`[app] AutoMax escuchando en http://localhost:${PUERTO}`));
-    })
-    .catch(error => {
-        console.error(error.message);
-        process.exit(1);
-    });
+    esperarBaseDeDatos()
+        .then(() => {
+            if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
+                console.warn("[seguridad] JWT_SECRET no está definido: define uno propio en producción.");
+            }
+            app.listen(PUERTO, () => console.log(`[app] AutoMax escuchando en http://localhost:${PUERTO}`));
+        })
+        .catch(error => {
+            console.error(error.message);
+            process.exit(1);
+        });
+}
+
+module.exports = app;

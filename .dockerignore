@@ -12,3 +12,5 @@ docker-compose*.yml
 Dockerfile
 *.md
 *.zip
+
+public

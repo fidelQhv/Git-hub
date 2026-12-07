@@ -1,0 +1,23 @@
+{
+  "name": "automax-fydelmt-server",
+  "version": "1.0.0",
+  "description": "API REST + servidor estático de AutoMax / FydelMT (Node.js, Express y MySQL)",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/src/app.js",
+    "dev": "node --watch server/src/app.js",
+    "build": "node scripts/build-vercel.js",
+    "check": "node server/scripts/check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  }
+}

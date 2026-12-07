@@ -35,13 +35,8 @@
 
 ## Despliegue en Vercel
 
-Vercel detecta la aplicación Express desde `app.js`; el comando de build prepara
-el frontend en `public/` para que sus páginas, estilos, scripts e imágenes se
-sirvan como archivos estáticos. Después de subir estos cambios, vuelve a desplegar.
-
-La interfaz puede cargar sin la base de datos, pero las funciones de catálogo,
-blog, autenticación y solicitudes necesitan una base MySQL accesible desde internet.
-Configura en Vercel `DATABASE_URL` (o `MYSQL_URL`, alternativamente las variables
-`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` y `DB_NAME`) y `JWT_SECRET` en
-**Project Settings → Environment Variables**. No uses `localhost` para la base
-de datos alojada fuera de Vercel.
+- `package.json` y `package-lock.json` deben estar en la **raíz** del repositorio (Root Directory de Vercel vacío o `./`).
+- Vercel detecta Express desde `app.js`, que exporta la aplicación (sin `listen()`); `npm run build` genera `public/` con el frontend estático.
+- En **Project Settings → Environment Variables** define `DATABASE_URL` (o `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) y `JWT_SECRET`.
+- La base MySQL debe ser accesible desde internet (en Railway usa la URL **pública** / TCP Proxy, no la interna `*.railway.internal`).
+- Comprueba el despliegue en `https://TU-PROYECTO.vercel.app/api/health`.
