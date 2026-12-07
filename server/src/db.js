@@ -12,6 +12,12 @@ function configuracion() {
         dateStrings: true // las fechas llegan como "YYYY-MM-DD" y no como objetos Date
     };
 
+    // DB_SSL=true activa TLS
+    // Node ya incluye las CA públicas, por lo que no hace falta descargar certificados.
+    if (String(process.env.DB_SSL).toLowerCase() === "true") {
+        base.ssl = { minVersion: "TLSv1.2", rejectUnauthorized: true };
+    }
+
     const url = process.env.DATABASE_URL || process.env.MYSQL_URL;
     if (url) return { ...base, uri: url };
 
@@ -45,4 +51,4 @@ async function esperarBaseDeDatos(intentos = 30, pausaMs = 2000) {
     throw new Error("No se pudo conectar a MySQL. Revisa las variables DB_* o DATABASE_URL.");
 }
 
-module.exports = { pool, esperarBaseDeDatos };
+module.exports = { pool, esperarBaseDeDatos, configuracion };
