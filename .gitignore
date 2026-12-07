@@ -17,5 +17,3 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Generado por "npm run build" (Vercel)
-public/

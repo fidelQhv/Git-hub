@@ -36,7 +36,7 @@
 ## Despliegue en Vercel
 
 - `package.json` y `package-lock.json` deben estar en la **raíz** del repositorio (Root Directory de Vercel vacío o `./`).
-- Vercel detecta Express desde `app.js`, que exporta la aplicación (sin `listen()`); `npm run build` genera `public/` con el frontend estático.
+- Vercel detecta Express desde `app.js`, que exporta la aplicación (sin `listen()`); `npm run build` genera `public/` con el frontend estático; esa carpeta se sube al repositorio para que Vercel la sirva desde su CDN (si cambias html/css/JS/img, ejecuta `npm run build` y sube `public/` de nuevo).
 - En **Project Settings → Environment Variables** define `DATABASE_URL` (o `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) y `JWT_SECRET`.
 - La base MySQL debe ser accesible desde internet (en Railway usa la URL **pública** / TCP Proxy, no la interna `*.railway.internal`).
 - Comprueba el despliegue en `https://TU-PROYECTO.vercel.app/api/health`.
