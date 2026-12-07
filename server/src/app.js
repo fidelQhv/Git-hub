@@ -47,6 +47,9 @@ app.use((error, req, res, next) => {
     res.status(500).json({ error: "Error interno del servidor." });
 });
 
+// En Vercel (serverless) no se llama a listen(): se exporta la app y la plataforma
+// la invoca por cada petición. La conexión a MySQL se abre al primer uso.
+// Con "node server/src/app.js" (local, Docker, Railway) sí se levanta el servidor.
 if (require.main === module) {
     const PUERTO = Number(process.env.PORT || 3000);
 

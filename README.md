@@ -40,3 +40,4 @@
 - En **Project Settings → Environment Variables** define `DATABASE_URL` (o `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) y `JWT_SECRET`.
 - La base MySQL debe ser accesible desde internet (en Railway usa la URL **pública** / TCP Proxy, no la interna `*.railway.internal`).
 - Comprueba el despliegue en `https://TU-PROYECTO.vercel.app/api/health`.
+- Con **TiDB Cloud** la conexión TLS se activa sola (o fuérzala con `DB_SSL=true`). `DATABASE_URL` tiene la forma `mysql://USUARIO:CLAVE@HOST:4000/automax`.

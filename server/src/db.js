@@ -12,7 +12,13 @@ function configuracion() {
         dateStrings: true // las fechas llegan como "YYYY-MM-DD" y no como objetos Date
     };
 
+    // TiDB Cloud (y otras bases en la nube) exigen conexión cifrada (TLS).
+    // Se activa con DB_SSL=true, o sola si el host/URL contiene "tidbcloud.com".
     const url = process.env.DATABASE_URL || process.env.MYSQL_URL;
+    const destino = url || process.env.DB_HOST || "";
+    const usarSsl = process.env.DB_SSL === "true" || (process.env.DB_SSL !== "false" && destino.includes("tidbcloud.com"));
+    if (usarSsl) base.ssl = { minVersion: "TLSv1.2", rejectUnauthorized: true };
+
     if (url) return { ...base, uri: url };
 
     return {
